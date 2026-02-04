@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { GetWithAuth, DeleteWithAuth, SERVER_URL } from '../utils/api';
+import { GetWithAuth, DeleteWithAuth } from '../utils/api';
 import ProductCard from '../components/common/ProductCard';
 import './Wishlist.css';
 
@@ -9,7 +9,7 @@ const Wishlist = () => {
   const [wishlist, setWishlist] = useState(null);
   const [loading, setLoading] = useState(true);
   const [removing, setRemoving] = useState(new Set()); // IDs de productos being removed
-  const { token, isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
 
   useEffect(() => {
     console.log('🎬 Wishlist useEffect - authLoading:', authLoading, 'isAuthenticated():', isAuthenticated());
@@ -28,6 +28,7 @@ const Wishlist = () => {
       console.log('❌ Usuario NO autenticado');
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading]);
 
   // Refrescar wishlist cuando el usuario regrese a la página
@@ -41,6 +42,7 @@ const Wishlist = () => {
 
     window.addEventListener('focus', handleFocus);
     return () => window.removeEventListener('focus', handleFocus);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, authLoading]);
 
   const fetchWishlist = async () => {

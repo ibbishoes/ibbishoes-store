@@ -29,7 +29,6 @@ const About = () => {
 
   const company = settings?.company || {};
   const stats = settings?.stats || {};
-  const team = settings?.team || [];
 
   return (
     <div className="about-page">

@@ -27,6 +27,7 @@ const Profile = () => {
       setLoading(false);
       setError('Debes iniciar sesión para ver tu perfil');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
   const fetchUserProfile = async () => {

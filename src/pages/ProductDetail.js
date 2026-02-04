@@ -30,6 +30,7 @@ const ProductDetail = () => {
   useEffect(() => {
     loadProduct();
     checkWishlistStatus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const loadProduct = async () => {

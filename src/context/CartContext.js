@@ -27,6 +27,7 @@ export const CartProvider = ({ children }) => {
       setCart(null);
       setItemCount(0);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
   // Actualizar contador de items

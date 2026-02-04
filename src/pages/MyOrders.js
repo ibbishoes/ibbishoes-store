@@ -6,7 +6,6 @@ import { GetWithAuth } from '../utils/api';
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const { token, isAuthenticated } = useAuth();
 
   useEffect(() => {
@@ -14,23 +13,19 @@ const MyOrders = () => {
       fetchOrders();
     } else {
       setLoading(false);
-      setError('Debes iniciar sesión para ver tus pedidos');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      setError('');
       const data = await GetWithAuth('/orders/my-orders');
       if (data.success) {
         setOrders(data.orders || []);
-      } else {
-        setError(data.message || 'Error al cargar pedidos');
       }
     } catch (error) {
       console.error('Error fetching orders:', error);
-      setError('Error al cargar pedidos. Por favor, intenta de nuevo.');
     } finally {
       setLoading(false);
     }

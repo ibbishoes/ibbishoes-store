@@ -11,6 +11,7 @@ const ProductCard = ({ product, isWishlistMode = false, onRemoveFromWishlist = n
 
   useEffect(() => {
     checkWishlistStatus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id]);
 
   const checkWishlistStatus = async () => {

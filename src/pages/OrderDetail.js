@@ -25,6 +25,7 @@ const OrderDetail = () => {
       console.log('❌ OrderDetail - Usuario no autenticado');
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, authLoading]);
 
   const fetchOrder = async () => {
